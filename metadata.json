@@ -1,0 +1,6 @@
+{
+  "name": "PIKO",
+  "description": "Smart Social Media Scheduler for Facebook, Instagram, TikTok, and YouTube with AI content assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

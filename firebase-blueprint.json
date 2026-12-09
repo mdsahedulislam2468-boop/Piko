@@ -1,0 +1,164 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "PIKO user profile, role, subscription plan, and localization/theme settings",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "email": { "type": "string", "description": "User email address" },
+        "photoUrl": { "type": "string", "description": "Optional profile image URL" },
+        "role": { "type": "string", "enum": ["USER", "ADMIN"], "description": "Role-based access tier" },
+        "plan": { "type": "string", "enum": ["FREE", "PRO", "BUSINESS"], "description": "Subscription tier" },
+        "suspended": { "type": "boolean", "description": "Admin suspension flag" },
+        "preferredLanguage": { "type": "string", "enum": ["EN", "BN"], "description": "App language preference" },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"], "description": "Theme preference" },
+        "timezone": { "type": "string", "description": "IANA timezone ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "email", "role", "plan", "suspended", "preferredLanguage", "themeMode", "timezone", "createdAt", "updatedAt"]
+    },
+    "SocialAccount": {
+      "title": "SocialAccount",
+      "description": "Connected official OAuth social platform account metadata (never stores raw passwords)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "platform": { "type": "string", "enum": ["FACEBOOK", "INSTAGRAM", "TIKTOK", "YOUTUBE"] },
+        "accountHandle": { "type": "string" },
+        "displayName": { "type": "string" },
+        "connectionMode": { "type": "string", "enum": ["OAUTH_PENDING_REVIEW", "OAUTH_CONFIGURED", "EXPIRED", "DISCONNECTED"] },
+        "grantedScopes": { "type": "array", "description": "Authorized OAuth scopes" },
+        "tokenExpiresAtMillis": { "type": "integer" },
+        "credentialNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "platform", "accountHandle", "displayName", "connectionMode", "grantedScopes", "tokenExpiresAtMillis", "createdAt", "updatedAt"]
+    },
+    "ScheduledPost": {
+      "title": "ScheduledPost",
+      "description": "Draft, scheduled, recurring, or published multi-platform social post",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "description": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "platforms": { "type": "array" },
+        "mediaUri": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["NONE", "IMAGE", "VIDEO"] },
+        "status": { "type": "string", "enum": ["DRAFT", "SCHEDULED", "PUBLISHING", "PUBLISHED", "FAILED", "CANCELLED"] },
+        "recurrence": { "type": "string", "enum": ["NONE", "DAILY", "WEEKLY", "MONTHLY"] },
+        "timezone": { "type": "string" },
+        "scheduledAtMillis": { "type": "integer" },
+        "retryCount": { "type": "integer" },
+        "lastError": { "type": "string" },
+        "aiGenerated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "caption", "description", "hashtags", "platforms", "mediaType", "status", "recurrence", "timezone", "scheduledAtMillis", "retryCount", "aiGenerated", "createdAt", "updatedAt"]
+    },
+    "PublishingLog": {
+      "title": "PublishingLog",
+      "description": "Per-platform publishing attempt audit log and retry record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "postTitle": { "type": "string" },
+        "platform": { "type": "string", "enum": ["FACEBOOK", "INSTAGRAM", "TIKTOK", "YOUTUBE"] },
+        "status": { "type": "string", "enum": ["SUCCESS", "FAILED", "PENDING", "CANCELLED"] },
+        "mediaType": { "type": "string", "enum": ["NONE", "IMAGE", "VIDEO"] },
+        "mediaUri": { "type": "string" },
+        "timezone": { "type": "string" },
+        "attemptedAtMillis": { "type": "integer" },
+        "errorMessage": { "type": "string" },
+        "httpStatus": { "type": "integer" },
+        "retryable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "postTitle", "platform", "status", "mediaType", "timezone", "attemptedAtMillis", "httpStatus", "retryable", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app publishing, reminder, and token expiry alerts",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["PUBLISH_SUCCESS", "PUBLISH_FAILED", "SCHEDULE_REMINDER", "TOKEN_EXPIRY", "SYSTEM"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "platform": { "type": "string" },
+        "relatedPostId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "message", "read", "createdAt", "updatedAt"]
+    },
+    "SystemErrorEvent": {
+      "title": "SystemErrorEvent",
+      "description": "Platform publishing or integration diagnostic event visible to owner and admins",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "platform": { "type": "string" },
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "platform", "code", "message", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform-wide admin announcements",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "severity": { "type": "string", "enum": ["INFO", "WARNING", "MAINTENANCE"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "title", "body", "severity", "active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, role, plan, and localization/theme settings"
+    },
+    "/users/{userId}/social_accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/SocialAccount" },
+      "description": "Connected social media accounts per user"
+    },
+    "/users/{userId}/posts/{postId}": {
+      "schema": { "$ref": "#/entities/ScheduledPost" },
+      "description": "Drafts, scheduled, and published posts per user"
+    },
+    "/users/{userId}/publishing_logs/{logId}": {
+      "schema": { "$ref": "#/entities/PublishingLog" },
+      "description": "Per-platform publishing attempt history per user"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User in-app notifications"
+    },
+    "/system_errors/{errorId}": {
+      "schema": { "$ref": "#/entities/SystemErrorEvent" },
+      "description": "System integration error logs for owner and admin monitoring"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Admin-managed platform announcements"
+    }
+  }
+}

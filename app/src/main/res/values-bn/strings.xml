@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">PIKO</string>
+    <string name="app_tagline">স্মার্ট সোশ্যাল মিডিয়া শিডিউলার</string>
+    <string name="notification_channel_name">PIKO শিডিউল সতর্কতা</string>
+    <string name="notification_channel_desc">পাবলিশিং রিমাইন্ডার, স্ট্যাটাস আপডেট এবং টোকেন মেয়াদ সতর্কতা</string>
+</resources>
